@@ -108,17 +108,6 @@ Feature scaling `ensures that features on larger scales do not disproportionatel
   * It is sensitive to outliers, so treat outliers first then scale.
   * Formula - 
   $$X_{\text{norm}} = \frac{X - X_{\min}}{X_{\max} - X_{\min}}$$
-  * Example - If below data is not scaled salary (large values) will have unfair influence on the output / target variable as compared to smaller value of age. o we need to scale.
-
-| Employee ID | Age (Years) | Annual Salary (₹) | Scaled Age (0 to 1) | Scaled Salary (0 to 1) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | 22 | ₹4,20,000 | 0.00 *(Min)* | 0.00 *(Min)* |
-| **2** | 24 | ₹4,50,000 | 0.08 | 0.03 |
-| **3** | 29 | ₹7,20,000 | 0.28 | 0.31 |
-| **4** | 35 | ₹9,80,000 | 0.52 | 0.58 |
-| **5** | 42 | ₹12,50,000 | 0.80 | 0.86 |
-| **6** | 46 | ₹13,50,000 | 0.96 | 0.97 |
-| **7** | 47 | ₹13,80,000 | 1.00 *(Max)* | 1.00 *(Max)* |
 
 * **Standardization (Z-score Normalization):** 
   * `Centers the data around a mean` ($\mu$) of $0$ with a standard deviation ($\sigma$) of $1$. 
@@ -127,6 +116,18 @@ Feature scaling `ensures that features on larger scales do not disproportionatel
   $$X_{\text{std}} = \frac{X - \mu}{\sigma}$$
   
 * **Example:**
+  * Given dataset 
+
+  | Employee ID | Age (Years) | Annual Salary (₹) |
+  | :--- | :--- | :--- | 
+  | **1** | 22 | ₹4,20,000 | 
+  | **2** | 24 | ₹4,50,000 |
+  | **3** | 29 | ₹7,20,000 |
+  | **4** | 35 | ₹9,80,000 |
+  | **5** | 42 | ₹12,50,000 |
+  | **6** | 46 | ₹13,50,000 |
+  | **7** | 47 | ₹13,80,000 |
+
   * Min Age = 22 => 0 in Min-Max scaling
   * Max Age = 47 => 1 in Min-Max scaling
   * Min Salary = ₹4,20,000 => 0 in Min-Max scaling
