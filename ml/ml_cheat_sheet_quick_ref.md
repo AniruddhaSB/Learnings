@@ -18,6 +18,7 @@ https://www.instagram.com/p/DeMaXSpkg-9/?img_index=1
 ## Popular ML Algos
 
 ![alt text](ml_cheat_2_algos.png)
+![alt text](ml_cheat_2_algos2.png)
 
 ## ML Model Evaluation
 
