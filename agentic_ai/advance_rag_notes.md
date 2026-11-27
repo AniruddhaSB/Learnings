@@ -163,6 +163,37 @@ Match your symptom to the failing pipeline stage and apply the least invasive fi
 2. **Fix Ingestion & Retrieval Before Touching Prompts:** If the answer is missing from top-5 chunks, inspect parsed text for broken tables or split sentences, then enable Hybrid Search and a Cross-Encoder Reranker until Context Recall and Precision improve.
 3. **Constrain and Verify Generator Output:** Once top-5 chunks reliably contain the answer, enforce strict grounding prompts, set `temperature=0`, and require chunk-level citations until Faithfulness exceeds `0.90`.
 
+---
+
+### Question
+How to apply Role based access control (RBAC) with RAG using metadata, and citations.
+
+### Answer
+Enforce **Role-Based Access Control (RBAC)** in RAG by stamping every document chunk with permission metadata at ingestion and applying **pre-filtering** inside the vector/search index using the caller's verified roles—never by asking the LLM to "ignore restricted docs." Pair that with **chunk-level citations** so users only see and click sources they are authorized to read.
+
+#### 1. Ingestion: Stamp Metadata on Every Chunk
+Attach access attributes to every chunk before embedding and indexing so retrieval filters can evaluate permissions deterministically:
+
+* **Role / Group Tags:** `allowed_roles: ["finance_analyst", "risk_lead"]` or `allowed_groups: ["grp_treasury"]`
+* **Tenant / Domain Scope:** `tenant_id`, `department`, `classification` (`public`, `internal`, `confidential`, `restricted`)
+* **Citation Metadata:** `doc_id`, `title`, `source_url` or `drive_file_id`, `page_number` or `section`, `chunk_id`, `updated_at`
+
+```json
+{
+  "chunk_id": "chk_9042",
+  "text": "Quarterly chargeback dispute window closes in 30 calendar days...",
+  "metadata": {
+    "allowed_roles": ["disputes_ops", "compliance_auditor"],
+    "department": "card_operations",
+    "classification": "confidential",
+    "doc_id": "POL-CB-2026-04",
+    "title": "Chargeback Handling SOP v4",
+    "page_number": 12,
+    "source_url": "[https://intranet.example.com/docs/POL-CB-2026-04#page=12](https://intranet.example.com/docs/POL-CB-2026-04#page=12)"
+  }
+}
+
+---
 
 ## 10. Common Industry Use Cases
 * **Customer Support:** Instant troubleshooting bots grounded in product manuals and past support tickets.
