@@ -31,6 +31,13 @@
 
 # Secure Agentic Workflow / Best practices - 
 
+* Zero Trust:
+    * **Validate user input to metigate Prompt Injection** (hidden instructions to hijack system behaviour by manipulating LLM instructions) - e.g. Using Model armor.
+    * Do not trust external user input like file / wepage url etc too. i.e. - metigate indirect prompt injection too.
+    * Always authenticate the user request. e.g. OAuth 2.0 / JWT baed authentication.
+    * Use Auth tokens with small TTL.
+    * Do not rely on LLM to apply authorization. Use your own custom code / logic to authorize before LLM call. e.g. - Embed authorization details in chunks while embedding, store as metadata and filter at the time of retrieval. 
+
 * Service Account:
     * Do not use 1 single service account for all agents having elevated access.
     * Instead use seperate Agent Identity
@@ -46,7 +53,25 @@
 
 * Have Rollback Strategy / Plan
     * As the anticipated actions by agent are well planned.
-    * If HITL is not needed - then make sure to have rollback plan / strategy too.
+    * If HITL is not needed - then make sure to have rollback plan / strategy in place too.
 
-* Run Static Code Analyser / Avoid Misconfiguration (OWASP Web top 10)
-    * Do not use system default
+* Avoid Security Misconfiguration (OWASP Web top 10)
+    * Do not use system defaults, that a security risk e.g. - pgvector admin password / default SQL lite creds / Redis creds etc.
+
+* Run Static Code Analyser:
+    * Check and improve code maintainabiity index.
+    * Low coupling high cohesion code.
+    * Reduce cyclomatic complexity for large functions.
+    * Add unit tests to moc the behaviours and test to ensure functional correctness.
+    * Automate code redability improvements with black / git precommit hooks etc.
+
+* Run Security scan:
+    * Zap Scan - From OWASP
+    * Security scan / hotspots by SonarQube
+    * Snyk - for Ci-CD pipeline integratio
+
+* Observability:
+    * Log every major step / action / decision taken by AI Agents.
+    * Have a unique key like thread_id/trace_id to trace the entire workflow execution steps.
+    * Integrate with SIEM like Splunk to review logs / generate operational metrics and alerts.
+    * Run RAGAS metrics to identify drift / performance degrade.
