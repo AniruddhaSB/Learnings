@@ -106,6 +106,9 @@ flowchart LR
     R -->|"final"| E["END"]
 ```
 
+* `tools_condition` is a built-in routing function in LangGraph that checks the latest message in your graph state and returns "tools" if there are tool calls, or "__end__" if the model is ready to finish. 
+* It pairs with ToolNode in add_conditional_edges to power standard ReAct-style tool-calling loops.
+
 ```python
 from langgraph.graph import StateGraph, MessagesState, START
 from langgraph.prebuilt import ToolNode, tools_condition   # ⚠️ import path may move to langchain.*
