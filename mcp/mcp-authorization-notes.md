@@ -70,6 +70,12 @@ Basically a request to get JSON about the OAuth Server which will provide access
 ### Step 6: Auth Server runs login flow
 ![alt text](mcp-flow6.png)
 
+If user is involved then screens are presented for user input and concent in browser opend on client machine / host appication.
+
+This is a rare case with agentic AI.
+
+If Agent (with no human user) is connecting to an MCP server, it uses the OAuth 2.1 Client Credentials Grant `(grant_type=client_credentials)`. In this case no interrupt / human inputs are required. This is for Machine 2 Machine Authorization.
+
 ### Step 7: Auth server return Token to Client
 Its a valid JWT token with audience = mcp server
 ![alt text](mcp-flow7.png)

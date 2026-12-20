@@ -80,7 +80,7 @@
     * `Access Token`: Grants authorized access to protected APIs like Microsoft Graph or custom backends [04:49], [05:31].
     * `Refresh Token`: Renews expired access tokens silently without re-login [04:54].
 
-# OAuth 1.0
-
 # OAuth 2.1
 
+* How mcp server authorise tool_call - 
+* [mcp-authorization-notes](../mcp/mcp-authorization-notes.md)
